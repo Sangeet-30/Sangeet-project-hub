@@ -79,7 +79,8 @@ Sangeet-project-hub/
 │   └── main.jsx                  # Entry point with production SW registration
 ├── scripts/
 │   ├── generate-assets.py        # Python asset generator for icons & thumbnails
-│   └── verify-project.js         # Automated sanity & audit test suite
+│   ├── verify-project.js         # Automated sanity & audit test suite
+│   └── verify-remote-links.js    # External URL & sleeping service verifier
 ├── vercel.json                   # Vercel deployment routing & cache headers
 ├── package.json
 └── vite.config.js
@@ -118,6 +119,11 @@ npm run preview
 ### 6. Run Project Sanity Verification
 ```bash
 node scripts/verify-project.js
+```
+
+### 7. Run Remote Link Verification
+```bash
+node scripts/verify-remote-links.js
 ```
 
 ---
@@ -168,3 +174,4 @@ The following items are kept as `null` in `src/data/projects.js` to adhere to th
 ### How to Add Real Screenshots:
 Place your captured image file into `public/projects/` (e.g. `todoflow.png`), matching the filename defined in `src/data/projects.js`.
 The card component automatically loads the image, with a graceful CSS gradient fallback if an image is ever missing.
+

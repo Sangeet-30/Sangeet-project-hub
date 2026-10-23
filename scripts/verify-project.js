@@ -90,8 +90,13 @@ manifestContent.icons.forEach(icon => {
 // 7. Check Service Worker
 const swPath = path.join('public', 'sw.js');
 assert(fs.existsSync(swPath), 'sw.js exists in public');
+const swContent = fs.readFileSync(swPath, 'utf-8');
+assert(!swContent.includes("caches.match('/index.html') || caches.match('/')"), 'sw.js correctly awaits cache lookups in offline fallback');
+assert(swContent.includes('const cachedIndex = await cache.match(\'/index.html\');'), 'sw.js contains safe awaited cache lookup');
+
 const distSwPath = path.join('dist', 'sw.js');
 assert(fs.existsSync(distSwPath), 'sw.js exists in dist');
 
 console.log(`\n=== AUDIT COMPLETE with ${errors} error(s) ===`);
 if (errors > 0) process.exit(1);
+

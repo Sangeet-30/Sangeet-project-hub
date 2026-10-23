@@ -214,3 +214,4 @@ for filename, title, sub, cat, grad, sym in projects_meta:
     create_project_thumbnail(filename, title, sub, cat, grad, sym)
 
 print("Asset generation complete!")
+

@@ -44,3 +44,4 @@ export const siteConfig = {
     linkedin: null // Set to your actual LinkedIn URL if available
   }
 };
+

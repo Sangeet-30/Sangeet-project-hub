@@ -18,3 +18,4 @@ export function GithubIcon({ size = 18, className = '', ...props }) {
     </svg>
   );
 }
+
