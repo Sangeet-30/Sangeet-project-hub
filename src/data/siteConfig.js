@@ -41,7 +41,7 @@ export const siteConfig = {
   },
   socialLinks: {
     github: "https://github.com/Sangeet-30",
-    linkedin: null // Set to your actual LinkedIn URL if available
+    linkedin: "https://linkedin.com/in/sangeet-a62094255"
   }
 };
 

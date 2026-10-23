@@ -10,7 +10,7 @@ import {
   Cpu, 
   Wrench 
 } from 'lucide-react';
-import { GithubIcon } from './Icons';
+import { GithubIcon, LinkedinIcon } from './Icons';
 import { siteConfig } from '../data/siteConfig';
 import './About.css';
 
@@ -74,7 +74,8 @@ export default function About() {
                   rel="noopener noreferrer" 
                   className="btn btn-secondary"
                 >
-                  <span>LinkedIn Profile</span>
+                  <LinkedinIcon size={18} />
+                  <span>Connect on LinkedIn</span>
                   <ExternalLink size={14} />
                 </a>
               )}

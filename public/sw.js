@@ -3,7 +3,7 @@
  * Safe caching strategy for App Shell and local static assets.
  */
 
-const CACHE_NAME = 'sangeet-hub-v1';
+const CACHE_NAME = 'sangeet-hub-v4';
 
 const STATIC_PRECACHE = [
   '/',
@@ -14,17 +14,21 @@ const STATIC_PRECACHE = [
   '/icons/icon-192.png',
   '/icons/icon-512.png',
   '/icons/apple-touch-icon.png',
-  '/projects/todoflow.png',
-  '/projects/airbnb-backend.png',
-  '/projects/myntra-clone.png',
-  '/projects/shopping-website.png',
-  '/projects/weather-app.png',
-  '/projects/currency-converter.png',
-  '/projects/react-todo-app.png',
-  '/projects/react-calculator.png',
-  '/projects/rock-paper-scissors.png',
-  '/projects/stopwatch.png',
-  '/projects/countdown-timer.png'
+  '/projects/todoflow.webp',
+  '/projects/airbnb-backend.webp',
+  '/projects/airbnb-backend-v1.webp',
+  '/projects/airbnb-backend-v2.webp',
+  '/projects/airbnb-backend-v3.webp',
+  '/projects/airbnb-backend-v4.webp',
+  '/projects/myntra-clone.webp',
+  '/projects/shopping-website.webp',
+  '/projects/weather-app.webp',
+  '/projects/currency-converter.webp',
+  '/projects/react-todo-app.webp',
+  '/projects/react-calculator.webp',
+  '/projects/rock-paper-scissors.webp',
+  '/projects/stopwatch.webp',
+  '/projects/countdown-timer.webp'
 ];
 
 // Install: Pre-cache App Shell and core assets

@@ -1,7 +1,7 @@
 .version-selector-container {
-  margin-top: 1rem;
-  margin-bottom: 1rem;
-  padding: 0.75rem 0.875rem;
+  margin-top: 0.75rem;
+  margin-bottom: 0.85rem;
+  padding: 0.65rem 0.75rem;
   background-color: var(--bg-tertiary);
   border-radius: var(--radius-md);
   border: 1px solid var(--border-color);
@@ -11,7 +11,14 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-bottom: 0.5rem;
+  margin-bottom: 0.45rem;
+  gap: 0.5rem;
+}
+
+.version-title-group {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
 }
 
 .version-selector-label {
@@ -19,16 +26,28 @@
   font-weight: 600;
   color: var(--text-muted);
   text-transform: uppercase;
-  letter-spacing: 0.05em;
+  letter-spacing: 0.04em;
 }
 
 .version-active-badge {
-  font-size: 0.75rem;
+  font-size: 0.7rem;
   font-weight: 700;
   color: var(--badge-backend-text);
   background: var(--badge-backend-bg);
-  padding: 0.15rem 0.5rem;
+  padding: 0.1rem 0.45rem;
   border-radius: var(--radius-sm);
+  border: 1px solid rgba(244, 63, 94, 0.25);
+}
+
+.version-status-pill {
+  font-size: 0.6875rem;
+  font-weight: 500;
+  color: var(--text-muted);
+  background: var(--bg-tag);
+  padding: 0.15rem 0.5rem;
+  border-radius: var(--radius-full);
+  border: 1px solid var(--border-color);
+  white-space: nowrap;
 }
 
 .version-buttons-row {
@@ -40,7 +59,7 @@
 
 .btn-version-pill {
   flex: 1;
-  padding: 0.4rem 0.25rem;
+  padding: 0.35rem 0.2rem;
   font-size: 0.8125rem;
   font-weight: 600;
   border-radius: var(--radius-sm);
@@ -57,10 +76,14 @@
   background-color: var(--bg-card-hover);
 }
 
+.btn-version-pill:focus-visible {
+  outline: 2px solid var(--badge-backend-text);
+  outline-offset: 1px;
+}
+
 .btn-version-pill.active {
   background: var(--badge-backend-bg);
   color: var(--badge-backend-text);
   border-color: var(--badge-backend-text);
-  box-shadow: 0 0 10px rgba(244, 63, 94, 0.2);
+  box-shadow: 0 0 8px rgba(244, 63, 94, 0.25);
 }
-

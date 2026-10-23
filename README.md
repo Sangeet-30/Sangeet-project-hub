@@ -1,177 +1,173 @@
 # Sangeet's Project Hub
 
-> A modern, responsive personal website and installable Progressive Web App (PWA) serving as the unified launcher for my deployed web development projects across frontend, backend, and full-stack development.
+A personal project launcher to explore my web development projects, open live demos, and view source code on GitHub.
 
-![Sangeet's Project Hub](public/icons/icon-512.png)
+## Features
 
----
+- Responsive project cards
+- Search projects by name or technology
+- Filter projects by category
+- Light and dark themes
+- Featured projects section
+- Live demo and GitHub repository links
+- Copy project links
+- Airbnb Backend version selector (V1–V5)
+- Installable Progressive Web App (PWA)
+- Offline support for cached application assets
+- Project thumbnails and responsive layouts
 
-## 🌟 Highlights & Features
+## Tech Stack
 
-- **Personal Brand & About Section**: Genuine introduction highlighting my transition from Mechanical Engineering & Quality Engineering into software engineering, backed by structured technical skill categories.
-- **Dynamic Stats Bar**: Automatically calculates deployed projects, frontend, backend, and full-stack applications directly from the project dataset. Airbnb Backend is counted as one project with multiple architectures.
-- **Unified Architecture Switcher (Airbnb Backend)**: Seamless inline version selector for **V1, V2, V3, V4, and V5**. Selecting a version dynamically updates the card description, technology tags, live demo endpoint, and GitHub repository URL while preserving card focus. Defaults to **V5** on every fresh page load.
-- **Combined Search & Multi-Category Filtering**: Real-time search across project names, descriptions, and technology stacks, combined with category pill filters (All, Frontend, Backend, Full Stack) and an empty-state reset.
-- **Installable PWA (Progressive Web App)**:
-  - Valid `manifest.webmanifest` configured with responsive 192×192 and 512×512 icons (including maskable icons).
-  - Standalone home-screen app experience on Android, iOS, Windows, macOS, and Linux.
-  - Native browser install prompt trigger with status feedback and tailored iOS "Add to Home Screen" modal guide.
-  - Service worker caching app shell and static assets for quick repeat visits and resilient offline fallback.
-- **Dark & Light Mode**: Default dark theme with a smooth transition to light theme, synchronized with the system `theme-color` meta tag and persisted in `localStorage`.
-- **One-Click Live URL Copy**: Instant copy button for live demo URLs with animated toast notifications.
-- **Accessibility & Performance**: Fully responsive (tested down to 320px up to 4K displays), semantic HTML5, keyboard navigation support, and `prefers-reduced-motion` compliance.
+- React
+- Vite
+- JavaScript
+- CSS
+- Progressive Web App (PWA)
+- Git and GitHub
+- Vercel
 
----
+## Projects
 
-## 🛠️ Technology Stack
+The hub contains **11 distinct projects**.
 
-- **Framework**: [React](https://react.dev/) + [Vite](https://vitejs.dev/)
-- **Icons**: [Lucide React](https://lucide.dev/) + Custom SVG Brand Glyphs
-- **Styling**: CSS Custom Properties (Theme tokens, glassmorphism, responsive CSS Grid & Flexbox)
-- **Offline / PWA**: Native Service Worker (`sw.js`) + Web App Manifest
-- **Hosting Target**: [Vercel](https://vercel.com/) (Free Static Hosting)
+| Category | Count |
+|---|---:|
+| Frontend | 9 |
+| Backend | 1 |
+| Full Stack | 1 |
+| **Total** | **11** |
 
----
+Airbnb Backend V1–V5 are different versions of one project and are counted only once. Deployment configuration files and other technical assets are not counted as projects.
 
-## 📁 Project Structure
+All projects are managed through the central project data in `src/data/projects.js`.
+
+## Featured Projects
+
+The featured section follows the order configured in the application:
+
+1. TodoFlow
+2. Airbnb Backend
+3. Weather App
+4. Myntra Clone
+
+Other projects remain available through the regular project grid, search, and category filters.
+
+## Airbnb Backend Versions
+
+The Airbnb Backend card provides a selector for five implementations:
+
+- **V1:** JSON file storage
+- **V2:** MySQL
+- **V3:** MongoDB native driver
+- **V4:** Mongoose, cookies, and sessions
+- **V5:** Authentication, authorization, and Cloudinary integration
+
+Version 5 is selected by default. Selecting another version updates the corresponding live demo, GitHub link, and thumbnail.
+
+## Project Structure
 
 ```text
 Sangeet-project-hub/
-├── public/
-│   ├── favicon.ico
-│   ├── favicon.svg
-│   ├── manifest.webmanifest      # PWA Web App Manifest
-│   ├── sw.js                     # PWA Service Worker (App Shell caching)
-│   ├── icons/                    # App icons (192x192, 512x512, maskable, apple-touch)
-│   └── projects/                 # Project card thumbnails
-├── src/
-│   ├── components/
-│   │   ├── Header.jsx            # Sticky navigation bar with mobile drawer
-│   │   ├── Header.css
-│   │   ├── Hero.jsx              # Intro banner + dynamic project statistics
-│   │   ├── Hero.css
-│   │   ├── About.jsx             # Education, quality engineering background, skills
-│   │   ├── About.css
-│   │   ├── ProjectGrid.jsx       # Responsive 3-col/2-col/1-col card grid
-│   │   ├── ProjectGrid.css
-│   │   ├── ProjectCard.jsx       # Individual project card with thumbnail fallback
-│   │   ├── ProjectCard.css
-│   │   ├── ProjectFilters.jsx    # Live search bar + category tabs
-│   │   ├── ProjectFilters.css
-│   │   ├── AirbnbVersionSelector.jsx # V1-V5 architecture switcher
-│   │   ├── AirbnbVersionSelector.css
-│   │   ├── ThemeToggle.jsx       # Dark / Light theme toggle button
-│   │   ├── ThemeToggle.css
-│   │   ├── InstallAppButton.jsx  # PWA install prompt button + iOS instructions modal
-│   │   ├── InstallAppButton.css
-│   │   ├── Icons.jsx             # Custom GitHub & brand SVG components
-│   │   ├── Footer.jsx            # Copyright, navigation & back to top
-│   │   └── Toast.jsx             # Toast notification alerts
-│   ├── data/
-│   │   ├── siteConfig.js         # Single source of truth for personal info & bio
-│   │   └── projects.js           # Single source of truth for all projects & versions
-│   ├── hooks/
-│   │   ├── useTheme.js           # Theme state manager with localStorage sync
-│   │   └── useInstallPrompt.js   # PWA installation event & status tracker
-│   ├── styles/
-│   │   └── global.css            # Color tokens, typography, button styles & reset
-│   ├── App.jsx
-│   └── main.jsx                  # Entry point with production SW registration
-├── scripts/
-│   ├── generate-assets.py        # Python asset generator for icons & thumbnails
-│   ├── verify-project.js         # Automated sanity & audit test suite
-│   └── verify-remote-links.js    # External URL & sleeping service verifier
-├── vercel.json                   # Vercel deployment routing & cache headers
+├── public/       # Icons, project thumbnails, and PWA assets
+├── scripts/      # Project and link verification
+├── src/          # React application source
+├── index.html
 ├── package.json
-└── vite.config.js
+├── package-lock.json
+├── vite.config.js
+└── README.md
 ```
 
----
+## Run Locally
 
-## 🚀 Getting Started
+### Requirements
 
-### 1. Prerequisites
-- **Node.js**: v18.0.0 or higher (Tested on Node v24)
-- **npm**: v9.0.0 or higher
+- Node.js
+- npm
 
-### 2. Installation
+### Installation
+
+Clone the repository and enter the project directory:
+
 ```bash
-npm install
+git clone <YOUR_GITHUB_REPOSITORY_URL>
+cd Sangeet-project-hub
 ```
 
-### 3. Run Development Server
+Install dependencies:
+
+```bash
+npm ci
+```
+
+Start the development server:
+
 ```bash
 npm run dev
 ```
-Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-### 4. Build for Production
+Open the local URL printed by Vite in your terminal.
+
+## Build for Production
+
+Create a production build:
+
 ```bash
 npm run build
 ```
-The optimized static build will be generated in the `dist/` directory.
 
-### 5. Preview Production Build Locally
+Preview the production build locally:
+
 ```bash
 npm run preview
 ```
 
-### 6. Run Project Sanity Verification
+Vite generates the production files in the `dist/` directory.
+
+## Verification
+
+Run the project audit:
+
 ```bash
-node scripts/verify-project.js
+npm run test:audit
 ```
 
-### 7. Run Remote Link Verification
+If the remote-link verification script is available, check configured project links with:
+
 ```bash
-node scripts/verify-remote-links.js
+npm run test:links
 ```
 
----
+The audit checks project data, configured project counts, featured ordering, Airbnb versions, and required assets. Remote-link results may vary because of network restrictions, authentication, or hosting cold starts.
 
-## 🌐 Deploying to Vercel (Free)
+## Deployment
 
-The project includes `vercel.json` configured with appropriate SPA routing and cache headers for `sw.js` and `manifest.webmanifest`.
+### Deploy with Vercel
 
-### Option A: Via GitHub (Recommended)
-1. Initialize git and commit:
-   ```bash
-   git add .
-   git commit -m "feat: complete Sangeet Project Hub with PWA"
-   ```
-2. Create a new repository on your GitHub account (`https://github.com/Sangeet-30/sangeet-project-hub`).
-3. Push your repository:
-   ```bash
-   git remote add origin https://github.com/Sangeet-30/sangeet-project-hub.git
-   git branch -M main
-   git push -u origin main
-   ```
-4. Visit [vercel.com](https://vercel.com/), log in with GitHub, click **Add New... > Project**, and select `sangeet-project-hub`.
-5. Vercel automatically detects Vite. Leave default build settings (`npm run build`, output: `dist`) and click **Deploy**.
+The project uses React and Vite and does not require a custom `vercel.json` for its current single-page layout.
 
-### Option B: Via Vercel CLI
-```bash
-npx vercel
-# Follow prompts to link and deploy to preview or production
-npx vercel --prod
-```
+1. Push the project to a GitHub repository.
+2. Sign in to Vercel and import the repository.
+3. Select the Vite framework preset if it is not detected automatically.
+4. Use the following build settings:
 
----
+   - **Build command:** `npm run build`
+   - **Output directory:** `dist`
+   - **Install command:** `npm ci`
 
-## 📝 Pending Project URLs & Manual Configuration Checklist
+5. Deploy the application.
+6. Open the deployed URL and test project links, search, filters, theme switching, Airbnb versions, and PWA installation.
 
-The following items are kept as `null` in `src/data/projects.js` to adhere to the strict requirement of not inventing placeholder URLs:
+Redeploy after pushing subsequent changes to the connected branch.
 
-| Project | Missing Item | File to Update | Notes |
-| :--- | :--- | :--- | :--- |
-| **TodoFlow** | Live Demo URL & GitHub URL | `src/data/projects.js` | Update `liveUrl` and `githubUrl` when deployed |
-| **Airbnb Backend** | V1–V5 GitHub Repository URLs | `src/data/projects.js` | Add respective repository links to each version object in `versions` array |
-| **Airbnb Backend (V5)** | Verify Live URL | `src/data/projects.js` | Note flag set: `Requires verification before publication` |
-| **Myntra Clone** | GitHub URL | `src/data/projects.js` | Add repository link |
-| **React Todo App** | Live Demo URL & GitHub URL | `src/data/projects.js` | Add URLs when available |
-| **React Calculator** | Live Demo URL & GitHub URL | `src/data/projects.js` | Add URLs when available |
-| **LinkedIn Profile** | Profile URL | `src/data/siteConfig.js` | Update `socialLinks.linkedin` when available |
+## PWA and Offline Support
 
-### How to Add Real Screenshots:
-Place your captured image file into `public/projects/` (e.g. `todoflow.png`), matching the filename defined in `src/data/projects.js`.
-The card component automatically loads the image, with a graceful CSS gradient fallback if an image is ever missing.
+The application includes a web app manifest, icons, and a service worker.
 
+- The app can be installed in supported browsers.
+- Previously cached assets may remain available offline.
+- New deployments may require the service worker to update its cached assets on subsequent visits.
+
+## License
+
+This project is created and maintained by Sangeet. Individual project repositories and assets are subject to their respective terms and licenses.

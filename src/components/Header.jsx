@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Menu, X, ExternalLink, Code2 } from 'lucide-react';
-import { GithubIcon } from './Icons';
+import { GithubIcon, LinkedinIcon } from './Icons';
 import ThemeToggle from './ThemeToggle';
 import InstallAppButton from './InstallAppButton';
 import './Header.css';
@@ -123,6 +123,19 @@ export default function Header({ theme, toggleTheme, installState, onShowToast }
                 <div className="mobile-link-inner">
                   <GithubIcon size={18} />
                   <span>GitHub Profile</span>
+                </div>
+                <ExternalLink size={15} />
+              </a>
+              <a 
+                href="https://linkedin.com/in/sangeet-a62094255" 
+                target="_blank" 
+                rel="noopener noreferrer" 
+                className="mobile-nav-link mobile-nav-external"
+                onClick={closeMenu}
+              >
+                <div className="mobile-link-inner">
+                  <LinkedinIcon size={18} />
+                  <span>LinkedIn Profile</span>
                 </div>
                 <ExternalLink size={15} />
               </a>

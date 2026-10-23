@@ -1,6 +1,6 @@
 import React from 'react';
-import { ArrowUp, Code2, Heart } from 'lucide-react';
-import { GithubIcon } from './Icons';
+import { ArrowUp, Code2 } from 'lucide-react';
+import { GithubIcon, LinkedinIcon } from './Icons';
 import { siteConfig } from '../data/siteConfig';
 import InstallAppButton from './InstallAppButton';
 import './Footer.css';
@@ -61,9 +61,23 @@ export default function Footer({ installState, onShowToast }) {
               rel="noopener noreferrer" 
               className="footer-social-link"
               aria-label="GitHub Profile"
+              title="GitHub Profile"
             >
               <GithubIcon size={18} />
             </a>
+
+            {siteConfig.socialLinks.linkedin && (
+              <a 
+                href={siteConfig.socialLinks.linkedin} 
+                target="_blank" 
+                rel="noopener noreferrer" 
+                className="footer-social-link"
+                aria-label="LinkedIn Profile"
+                title="LinkedIn Profile"
+              >
+                <LinkedinIcon size={18} />
+              </a>
+            )}
 
             <button 
               type="button" 

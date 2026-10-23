@@ -23,6 +23,15 @@ if (siteConfig.socialLinks.github) {
   });
 }
 
+if (siteConfig.socialLinks.linkedin) {
+  urlQueue.push({
+    source: 'Profile',
+    title: 'LinkedIn Profile',
+    type: 'Social Profile',
+    url: siteConfig.socialLinks.linkedin
+  });
+}
+
 // Add project links
 projects.forEach((project) => {
   if (project.isVersioned && project.versions) {
@@ -183,3 +192,4 @@ async function runAudit() {
 }
 
 runAudit();
+

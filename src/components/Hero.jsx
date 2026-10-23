@@ -70,8 +70,6 @@ export default function Hero() {
             </div>
           </div>
 
-          <div className="stat-divider"></div>
-
           <div className="stat-item">
             <div className="stat-icon-wrap stat-icon-frontend">
               <Layout size={20} />
@@ -82,8 +80,6 @@ export default function Hero() {
             </div>
           </div>
 
-          <div className="stat-divider"></div>
-
           <div className="stat-item">
             <div className="stat-icon-wrap stat-icon-backend">
               <Server size={20} />
@@ -93,8 +89,6 @@ export default function Hero() {
               <span className="stat-label">Backend (Airbnb V1–V5)</span>
             </div>
           </div>
-
-          <div className="stat-divider"></div>
 
           <div className="stat-item">
             <div className="stat-icon-wrap stat-icon-fullstack">

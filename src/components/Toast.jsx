@@ -1,5 +1,5 @@
 import React from 'react';
-import { CheckCircle2, Info, AlertTriangle, X } from 'lucide-react';
+import { CheckCircle2, Info, X } from 'lucide-react';
 
 export default function Toast({ toasts, onDismiss }) {
   if (!toasts || toasts.length === 0) return null;

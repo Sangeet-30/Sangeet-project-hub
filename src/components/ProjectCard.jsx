@@ -1,9 +1,8 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { 
   ExternalLink, 
   Copy, 
   Check, 
-  AlertCircle, 
   Sparkles,
   Layers,
   Server,
@@ -21,6 +20,21 @@ export default function ProjectCard({ project, onShowToast }) {
 
   const [copied, setCopied] = useState(false);
   const [imgError, setImgError] = useState(false);
+  const copyTimeoutRef = useRef(null);
+
+  // Clear pending copy feedback timer on unmount
+  useEffect(() => {
+    return () => {
+      if (copyTimeoutRef.current) {
+        clearTimeout(copyTimeoutRef.current);
+      }
+    };
+  }, []);
+
+  // Reset image error state when selected version changes
+  useEffect(() => {
+    setImgError(false);
+  }, [selectedVersionId]);
 
   // Derive active version details if versioned
   const activeVersion = project.isVersioned
@@ -33,6 +47,8 @@ export default function ProjectCard({ project, onShowToast }) {
   const technologies = activeVersion ? activeVersion.technologies : project.technologies;
   const liveUrl = activeVersion ? activeVersion.liveUrl : project.liveUrl;
   const githubUrl = activeVersion ? activeVersion.githubUrl : project.githubUrl;
+  const thumbnail = (activeVersion && activeVersion.thumbnail) || project.thumbnail;
+  const thumbnailAlt = (activeVersion && activeVersion.thumbnailAlt) || project.thumbnailAlt;
   const versionBadge = activeVersion ? activeVersion.badge : null;
   const versionNote = activeVersion ? activeVersion.note : null;
 
@@ -47,7 +63,8 @@ export default function ProjectCard({ project, onShowToast }) {
       await navigator.clipboard.writeText(liveUrl);
       setCopied(true);
       onShowToast?.(`Copied ${title} Live URL to clipboard!`, 'success');
-      setTimeout(() => setCopied(false), 2000);
+      if (copyTimeoutRef.current) clearTimeout(copyTimeoutRef.current);
+      copyTimeoutRef.current = setTimeout(() => setCopied(false), 2000);
     } catch (err) {
       console.warn('Clipboard write failed:', err);
       onShowToast?.('Could not copy to clipboard.', 'info');
@@ -72,11 +89,13 @@ export default function ProjectCard({ project, onShowToast }) {
     <article className={`project-card ${project.featured ? 'is-featured' : ''}`}>
       {/* Card Header / Thumbnail */}
       <div className="card-media-wrap">
-        {!imgError && project.thumbnail ? (
+        {!imgError && thumbnail ? (
           <img
-            src={project.thumbnail}
-            alt={`${project.name} preview thumbnail`}
+            key={thumbnail}
+            src={thumbnail}
+            alt={thumbnailAlt || `${project.name} application interface screenshot`}
             className="card-thumbnail"
+            style={project.imagePosition ? { objectPosition: project.imagePosition } : undefined}
             loading="lazy"
             onError={() => setImgError(true)}
           />
@@ -92,18 +111,19 @@ export default function ProjectCard({ project, onShowToast }) {
           </div>
         )}
 
-        {/* Featured Ribbon */}
-        {project.featured && (
-          <div className="card-featured-badge">
-            <Sparkles size={12} />
-            <span>Featured</span>
+        {/* Non-overlapping Badges Overlay Header */}
+        <div className="card-badges-overlay">
+          <div className={`card-category-pill pill-${categoryClass}`}>
+            {getCategoryIcon()}
+            <span>{project.category}</span>
           </div>
-        )}
 
-        {/* Category Pill on top of image */}
-        <div className={`card-category-pill pill-${categoryClass}`}>
-          {getCategoryIcon()}
-          <span>{project.category}</span>
+          {project.featured && (
+            <div className="card-featured-badge">
+              <Sparkles size={12} />
+              <span>Featured</span>
+            </div>
+          )}
         </div>
       </div>
 
@@ -118,21 +138,14 @@ export default function ProjectCard({ project, onShowToast }) {
           )}
         </div>
 
-        {/* Inline Version Switcher for Airbnb */}
+        {/* Inline Version Switcher for Airbnb with unobtrusive status */}
         {project.isVersioned && (
           <AirbnbVersionSelector
             versions={project.versions}
             activeVersionId={selectedVersionId}
             onSelectVersion={setSelectedVersionId}
+            activeVersionNote={versionNote}
           />
-        )}
-
-        {/* Version Note (e.g. V5 URL verification note) */}
-        {versionNote && (
-          <div className="version-note-box">
-            <AlertCircle size={14} className="note-icon" />
-            <span>{versionNote}</span>
-          </div>
         )}
 
         {/* Description */}
