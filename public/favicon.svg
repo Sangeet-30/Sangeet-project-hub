@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0f172a" />
+      <stop offset="100%" stop-color="#080c16" />
+    </linearGradient>
+    <linearGradient id="sGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38bdf8" />
+      <stop offset="50%" stop-color="#34d399" />
+      <stop offset="100%" stop-color="#10b981" />
+    </linearGradient>
+    <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="16" result="blur" />
+      <feComposite in="SourceGraphic" in2="blur" operator="over" />
+    </filter>
+  </defs>
+
+  <!-- Background Squircle -->
+  <rect x="16" y="16" width="480" height="480" rx="110" fill="url(#bgGrad)" stroke="#38bdf8" stroke-opacity="0.3" stroke-width="4" />
+
+  <!-- Ambient Glow -->
+  <circle cx="256" cy="256" r="140" fill="#0ea5e9" opacity="0.12" filter="url(#glow)" />
+
+  <!-- Code Brackets -->
+  <path d="M 120 210 L 80 256 L 120 302" fill="none" stroke="#38bdf8" stroke-width="20" stroke-linecap="round" stroke-linejoin="round" opacity="0.8" />
+  <path d="M 392 210 L 432 256 L 392 302" fill="none" stroke="#38bdf8" stroke-width="20" stroke-linecap="round" stroke-linejoin="round" opacity="0.8" />
+
+  <!-- Monogram 'S' -->
+  <path d="M 330 185 C 330 145 295 125 256 125 C 205 125 175 155 175 195 C 175 240 215 255 260 270 C 310 285 340 305 340 350 C 340 400 295 430 250 430 C 190 430 165 390 165 350" 
+        fill="none" 
+        stroke="url(#sGrad)" 
+        stroke-width="36" 
+        stroke-linecap="round" 
+        stroke-linejoin="round" />
+
+  <!-- Active Live Dot -->
+  <circle cx="340" cy="380" r="12" fill="#10b981" />
+</svg>

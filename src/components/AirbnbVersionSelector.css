@@ -1,0 +1,65 @@
+.version-selector-container {
+  margin-top: 1rem;
+  margin-bottom: 1rem;
+  padding: 0.75rem 0.875rem;
+  background-color: var(--bg-tertiary);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-color);
+}
+
+.version-selector-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.5rem;
+}
+
+.version-selector-label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.version-active-badge {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--badge-backend-text);
+  background: var(--badge-backend-bg);
+  padding: 0.15rem 0.5rem;
+  border-radius: var(--radius-sm);
+}
+
+.version-buttons-row {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  width: 100%;
+}
+
+.btn-version-pill {
+  flex: 1;
+  padding: 0.4rem 0.25rem;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  border-radius: var(--radius-sm);
+  background: var(--bg-secondary);
+  color: var(--text-secondary);
+  border: 1px solid var(--border-color);
+  transition: all var(--transition-fast);
+  text-align: center;
+}
+
+.btn-version-pill:hover {
+  color: var(--text-primary);
+  border-color: var(--border-hover);
+  background-color: var(--bg-card-hover);
+}
+
+.btn-version-pill.active {
+  background: var(--badge-backend-bg);
+  color: var(--badge-backend-text);
+  border-color: var(--badge-backend-text);
+  box-shadow: 0 0 10px rgba(244, 63, 94, 0.2);
+}
